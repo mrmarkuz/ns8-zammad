@@ -5,8 +5,7 @@
     ],
     "packageRules": [
         {
-            "matchDatasources": ["github-releases"],
-            "matchPackageNames": ["zammad"],
+            "matchPackageNames": ["ghcr.io/zammad/*"],
             "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$"
         }
     ]
