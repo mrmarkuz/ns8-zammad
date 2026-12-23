@@ -23,7 +23,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-zammad container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-zammad; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-zammad -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
+    buildah from --name nodebuilder-zammad -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-zammad sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
@@ -48,7 +48,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=docker.io/postgres:17.12-alpine docker.io/elasticsearch:9.5.8 ghcr.io/zammad/zammad:7.3.1-0001 docker.io/memcached:1.6.46-alpine docker.io/redis:8.10.5-alpine" \
+    --label="org.nethserver.images=docker.io/postgres:17.12-alpine docker.io/elasticsearch:9.5.8 ghcr.io/zammad/zammad:7.3.1-0001 docker.io/memcached:1.6.47-alpine docker.io/redis:8.10.5-alpine" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
